@@ -389,6 +389,7 @@ PlasmoidItem {
                 id: mouseArea
                 anchors.fill: parent
                 acceptedButtons: Qt.BackButton | Qt.ForwardButton
+                enabled: !Plasmoid.configuration.blockInteraction
                 onPressed: mouse => {
                     if (mouse.button === Qt.BackButton) {
                         webview.goBack();
@@ -396,6 +397,28 @@ PlasmoidItem {
                         webview.goForward();
                     }
                 }
+            }
+
+            // Interaction blocker overlay - blocks ALL mouse/keyboard when enabled
+            MouseArea {
+                id: interactionBlocker
+                anchors.fill: parent
+                enabled: Plasmoid.configuration.blockInteraction
+                visible: Plasmoid.configuration.blockInteraction
+                hoverEnabled: true
+                acceptedButtons: Qt.AllButtons
+
+                // Block all mouse events
+                onPressed: mouse => mouse.accepted = true
+                onReleased: mouse => mouse.accepted = true
+                onClicked: mouse => mouse.accepted = true
+                onDoubleClicked: mouse => mouse.accepted = true
+                onPositionChanged: mouse => mouse.accepted = true
+                onWheel: wheel => wheel.accepted = true
+                onPressedChanged: {}
+
+                // No cursor change hints - keep normal cursor
+                cursorShape: Qt.ArrowCursor
             }
         }
     }

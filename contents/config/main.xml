@@ -75,5 +75,8 @@
     <entry name="customJS" type="String">
       <default></default>
     </entry>
+    <entry name="blockInteraction" type="Bool">
+      <default>false</default>
+    </entry>
   </group>
 </kcfg>
