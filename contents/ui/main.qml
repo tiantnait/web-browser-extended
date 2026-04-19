@@ -352,6 +352,11 @@ PlasmoidItem {
                         if (plasmoid.configuration.useCustomJS){
                             webview.runJavaScript(plasmoid.configuration.customJS, function(result) {} )
                         }
+                        // Hide scrollbar when enabled, OR when in dashboard mode (blockInteraction)
+                        // Addressing PR #15 review comment: only run when needed, don't reset when not set
+                        if (plasmoid.configuration.hideScrollBar || plasmoid.configuration.blockInteraction) {
+                            webview.runJavaScript('document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";')
+                        }
                     }
                 }
 

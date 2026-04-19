@@ -24,6 +24,7 @@ KCM.SimpleKCM {
     property alias cfg_useCustomJS: useCustomJS.checked
     property alias cfg_customJS: customJS.text
     property alias cfg_blockInteraction: blockInteraction.checked
+    property alias cfg_hideScrollBar: hideScrollBar.checked
 
     Kirigami.FormLayout {
         QQC2.ButtonGroup { id: defaultUrlGroup }
@@ -223,6 +224,16 @@ KCM.SimpleKCM {
             text: i18nc("@option:check", "Ignore certificate errors")
         }
 
+        QQC2.CheckBox {
+            id: hideScrollBar
+            text: i18nc("@option:check", "Hide scrollbar")
+        }
+
+        QQC2.CheckBox {
+            id: blockInteraction
+            text: i18nc("@option:check", "Block all mouse and keyboard interaction (dashboard mode)")
+        }
+
         Item {
             Kirigami.FormData.isSection: true
         }
@@ -239,24 +250,6 @@ KCM.SimpleKCM {
             placeholderText: i18nc("@info", "(()=>{ alert() })()")
             enabled: useCustomJS.checked
             Accessible.description: text.length > 0 ? text : i18nc("@info", "Custom JavaScript content")
-        }
-
-        Item {
-            Kirigami.FormData.isSection: true
-        }
-
-        QQC2.CheckBox {
-            id: blockInteraction
-            Kirigami.FormData.label: i18nc("@title:group", "Interaction:")
-            text: i18nc("@option:check", "Block all mouse and keyboard interaction (dashboard mode)")
-        }
-
-        PlasmaComponents3.Label {
-            text: i18nc("@info", "When enabled, the webpage becomes read-only. No clicking, scrolling, or keyboard input will be passed to the page. Useful for dashboard displays.")
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-            visible: blockInteraction.checked
-            font.pointSize: Kirigami.Theme.smallFont.pointSize
         }
     }
 }
